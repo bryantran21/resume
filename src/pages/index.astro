@@ -67,7 +67,12 @@ const experiences = [
       'Designed a REST API preview/validation layer (Spring Boot, JDBC Template) surfacing eligible-record and key-violation counts ahead of batch database operations, replacing an opaque legacy Access confirmation flow',
       'Modernized a DFAS enterprise payroll application with an Angular + TypeScript frontend and REST API integration, improving data-retrieval speed over the legacy Access workflow',
       'Developed backend services in Java with custom Mockito unit tests, achieving 90% code coverage on JaCoCo reports',
-      'Debugged full-stack integration issues across the request path — HTTP 401 auth failures, HTTP 200 responses that failed JSON parsing, and TypeScript/API contract mismatches between Spring Boot DTOs and Angular interfaces'
+      'Debugged full-stack integration issues across the request path — HTTP 401 auth failures, HTTP 200 responses that failed JSON parsing, and TypeScript/API contract mismatches between Spring Boot DTOs and Angular interfaces',
+      "Spearheaded the integration of Zephyr for Jira to standardize and document QA test cases for new ADE features — now adopted across the team's release workflow",
+      'Initiated and made the case for migrating the ADE development environment from IL2 to IL4, helping leadership align on long-term security and compliance goals',
+      'Built a Helpdesk Documentation tab within the internal "Helpdesk Toolbox" to centralize SOPs, troubleshooting steps, and triage workflows',
+      'Managed Help Desk tickets in Jira, streamlining issue tracking and communication between developers and end users',
+      'Created detailed wireframes of legacy applications to guide modernization efforts and standardize page flows across the team'
     ],
     // Add images here to reveal a "pictures" toggle on this row (public/photos/...).
     pictures: ['/photos/ibm-team.jpg', '/photos/ibm-team2.jpg'],
@@ -98,7 +103,47 @@ const experiences = [
     achievements: [
       "Diagnosed and resolved production failures for LSU's enterprise application (GROK) through log analysis, system walkthroughs, and proactive error tracing",
       'Hardened application security by migrating legacy Java applications to Spring Boot, updating Maven builds, and reconfiguring CSRF tokens to resolve deployment blockers',
-      'Optimized accessibility and responsive design layouts across university applications using HTML, CSS, and modern web dependencies'
+      "Remodeled LSU's university applications for accessibility and responsive design — auditing with WAVE, rebuilding layouts in HTML/CSS for screen-reader users, and updating Bootstrap and other web dependencies"
+    ]
+  },
+  {
+    company: 'TAG Data Solutions',
+    logo: '/logos/tag.jpg',
+    role: 'Full Stack Web Developer',
+    location: 'Remote',
+    period: 'January 2022 - May 2022',
+    achievements: [
+      'Conceptualized custom software functionality for laboratory animal clinics',
+      'Developed user interfaces using standard HTML/CSS/PHP/Javascript practices',
+      'Designed relational database schemas and applied front-end requirements via BackboneJS'
+    ]
+  },
+  {
+    company: 'MAPP',
+    logo: '/logos/mapp.jpg',
+    role: 'IT Intern',
+    location: 'Baton Rouge, LA',
+    period: 'March 2021 - Dec 2021',
+    achievements: [
+      'Provided technical support and hardware configuration for cross-departmental users',
+      "Architected Power BI dashboards to visualize contract growth and bid data",
+      'Built internal workflow applications using the Microsoft Power Platform',
+      'Managed enterprise user data and security protocols as an IT Administrator',
+      "Developed new scripts to make the company's internal processes more efficient",
+      'Onboarded new employees with hardware, phones, and accounts',
+      "Backed up departing employees' data through the company's database"
+    ],
+    pictures: ['/photos/mapp-golf.jpg'],
+  },
+  {
+    company: 'New Orleans District Attorney',
+    icon: 'fas fa-scale-balanced',
+    role: 'Intern',
+    location: 'New Orleans, LA',
+    period: 'June 2019 - July 2019',
+    achievements: [
+      "Prepared an Assistant District Attorney's daily trial docket, helped prepare evidence for upcoming trials, and sat in on trials and jury selection",
+      'Assisted the ADA with Vietnamese translation to support the prosecution of a trial focusing on Vietnamese Americans'
     ]
   }
 ];
@@ -126,7 +171,7 @@ const certificates = [
   { name: 'AWS Cloud Practitioner', issuer: 'Amazon', logo: '/logos/aws.svg' },
   { name: 'Azure Fundamentals', issuer: 'Microsoft', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/azure/azure-original.svg' },
   { name: 'CompTIA Security+ (ce)', issuer: 'CompTIA', logo: '/logos/comptia-secplus.png' },
-  { name: 'Security Clearance: Top Secret', issuer: 'US Navy', icon: 'fas fa-shield-alt' },
+  { name: 'Security Clearance: Top Secret', issuer: 'DoD', icon: 'fas fa-shield-alt' },
   { name: 'Foundational C#', issuer: 'Microsoft', logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Microsoft_logo.svg/960px-Microsoft_logo.svg.png?_=20210729021049' },
 ];
 
@@ -159,6 +204,15 @@ const projects = [
     githubUrl: 'https://github.com/bryantran21/rote',
   },
   {
+    id: 'resume',
+    title: 'Personal Resume Website',
+    description: 'This site — a static Astro portfolio with custom-built interactive cards and no CSS framework.',
+    tech: ['Astro', 'TypeScript', 'CSS'],
+    category: 'Interface',
+    liveUrl: 'https://bhtran.com',
+    githubUrl: 'https://github.com/bryantran21/resume',
+  },
+  {
     id: 'iron-log',
     title: 'Iron Log',
     description: 'A mobile-first progressive-overload tracker with real-time volume scoring and an adaptive training-split model.',
@@ -167,14 +221,34 @@ const projects = [
     liveUrl: 'https://gym.bhtran.com',
     githubUrl: 'https://github.com/bryantran21/fitness-tracker',
   },
+  // ---- College projects (LSU). No live site: `shot: 'logo'` centers a logo on the
+  // card instead of a screenshot; `shot: 'none'` shows a text tile. ----
   {
-    id: 'resume',
-    title: 'Personal Resume Website',
-    description: 'This site — a static Astro portfolio with custom-built interactive cards and no CSS framework.',
-    tech: ['Astro', 'TypeScript', 'CSS'],
-    category: 'Interface',
-    liveUrl: 'https://bhtran.com',
-    githubUrl: 'https://github.com/bryantran21/resume',
+    id: 'mog',
+    title: 'Mog',
+    description: 'A social fitness diary: log gym sessions, keep friends accountable, and estimate lifts with a built-in calculator. Built on a team of six.',
+    tech: ['Flutter', 'Dart', 'Firebase'],
+    category: 'School',
+    shot: 'logo',
+    githubUrl: 'https://github.com/bryantran21/Mog',
+  },
+  {
+    id: 'galaxys-edge',
+    title: "Galaxy's Edge",
+    description: 'A three-tier Star Wars cinema web app: users create accounts and browse every film and show along with its most prominent cast.',
+    tech: ['Java Servlets', 'HTML/CSS', 'MySQL'],
+    category: 'School',
+    shot: 'none',
+    githubUrl: 'https://github.com/bryantran21/GalaxysEdge',
+  },
+  {
+    id: 'goober',
+    title: 'Goober',
+    description: 'A tutor-matching app for LSU courses: students search tutors by class and schedule, tutors set availability and get rated after each session.',
+    tech: ['Java', 'Swing', 'XML'],
+    category: 'School',
+    shot: 'logo',
+    githubUrl: 'https://github.com/bryantran21/csc_3380',
   }
 ];
 
@@ -458,8 +532,10 @@ const friends: { name: string; url: string; note?: string }[] = [
   <div class="projects-grid">
     {projects.map(project => (
       <div class="project-card">
-        <a class="project-shot" href={project.liveUrl} target="_blank" rel="noopener" aria-label={`${project.title} — live`}>
-          <img src={`/projects/${project.id}.png`} alt={`${project.title} screenshot`} />
+        <a class={`project-shot${project.shot ? ` shot-${project.shot}` : ''}`} href={project.liveUrl ?? project.githubUrl} target="_blank" rel="noopener" aria-label={`${project.title} — ${project.liveUrl ? 'live' : 'source'}`}>
+          {project.shot === 'none'
+            ? <span class="project-tile">{project.title}</span>
+            : <img src={`/projects/${project.id}.png`} alt={`${project.title} ${project.shot === 'logo' ? 'logo' : 'screenshot'}`} />}
           <span class="project-cat">{project.category}</span>
         </a>
         <div class="project-body">
@@ -469,7 +545,7 @@ const friends: { name: string; url: string; note?: string }[] = [
             {project.tech.map(t => <span class="tech-chip">{t}</span>)}
           </div>
           <div class="project-links">
-            <a href={project.liveUrl} target="_blank" rel="noopener" class="btn btn-sm"><i class="fas fa-external-link-alt"></i><span>Live</span></a>
+            {project.liveUrl && <a href={project.liveUrl} target="_blank" rel="noopener" class="btn btn-sm"><i class="fas fa-external-link-alt"></i><span>Live</span></a>}
             <a href={project.githubUrl} target="_blank" rel="noopener" class="btn btn-sm"><i class="fab fa-github"></i><span>Source</span></a>
           </div>
         </div>
@@ -717,6 +793,11 @@ const friends: { name: string; url: string; note?: string }[] = [
   .project-card:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 0 var(--shadow); }
   .project-shot { position: relative; display: block; aspect-ratio: 16 / 10; overflow: hidden; border-bottom: 1px solid var(--line); background: var(--bg); }
   .project-shot img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+  /* college projects: a centered logo, or a mono title tile, instead of a screenshot */
+  .project-shot.shot-logo, .project-shot.shot-none { display: flex; align-items: center; justify-content: center; background: var(--accent-soft); }
+  .project-shot.shot-logo img { width: auto; height: auto; max-width: 62%; max-height: 52%; object-fit: contain; }
+  .project-shot.shot-none { text-decoration: none; }
+  .project-tile { font-family: var(--font-mono); font-weight: 700; font-size: 1.5rem; letter-spacing: -0.02em; color: var(--text); padding: 0 16px; text-align: center; }
   .project-cat { position: absolute; top: 10px; right: 10px; font-family: var(--font-mono); font-size: 0.62rem; text-transform: uppercase; letter-spacing: 0.06em; padding: 4px 8px; background: var(--panel); border: 1px solid var(--line); color: var(--text); }
   .project-body { padding: 18px; display: flex; flex-direction: column; flex: 1; }
   .project-body h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: 6px; }
