@@ -74,8 +74,13 @@ const experiences = [
       'Managed Help Desk tickets in Jira, streamlining issue tracking and communication between developers and end users',
       'Created detailed wireframes of legacy applications to guide modernization efforts and standardize page flows across the team'
     ],
-    // Add images here to reveal a "pictures" toggle on this row (public/photos/...).
-    pictures: ['/photos/ibm-team.jpg', '/photos/ibm-team2.jpg'],
+    // Photos for this job open in a popup from a "pictures" button (files in public/photos/).
+    // Each entry is a path, or { src, caption } to show a caption under it.
+    // Optional `picturesNote` adds a one-line subtitle under the popup title.
+    pictures: [
+      { src: '/photos/ibm-team.jpg', caption: 'IBM x LSU event' },
+      { src: '/photos/ibm-team2.jpg', caption: 'Team lunch' },
+    ],
   },
   {
     company: 'Algoverse AI Research',
@@ -133,7 +138,7 @@ const experiences = [
       'Onboarded new employees with hardware, phones, and accounts',
       "Backed up departing employees' data through the company's database"
     ],
-    pictures: ['/photos/mapp-golf.jpg'],
+    pictures: [{ src: '/photos/mapp-golf.jpg', caption: "let's go golfing" }],
   },
   {
     company: 'New Orleans District Attorney',
@@ -462,14 +467,38 @@ const friends: { name: string; url: string; note?: string }[] = [
             </span>
           </a>
         )}
-        {exp.pictures && exp.pictures.length > 0 && (
-          <details class="exp-pics">
-            <summary><i class="fas fa-images"></i> pictures</summary>
-            <div class="exp-pics-row">
-              {exp.pictures.map(src => <img src={src} alt="" loading="lazy" />)}
-            </div>
-          </details>
-        )}
+        {exp.pictures && exp.pictures.length > 0 && (() => {
+          const pics = exp.pictures.map(p => (typeof p === 'string' ? { src: p, caption: '' } : p));
+          const id = `pics-${exp.company.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
+          return (
+            <>
+              <div class="exp-pics">
+                <button class="exp-pics-btn" type="button" data-pics-open={id}>
+                  <i class="fas fa-images"></i> pictures ({pics.length})
+                </button>
+              </div>
+              <dialog id={id} class="pics-modal" aria-label={`${exp.company} pictures`}>
+                <div class="pics-modal-bar">
+                  <div>
+                    <p class="pics-modal-title">{exp.company} Pictures</p>
+                    {exp.picturesNote && <p class="pics-modal-sub">{exp.picturesNote}</p>}
+                  </div>
+                  <button class="btn btn-icon" type="button" data-pics-close aria-label="Close">
+                    <i class="fas fa-xmark"></i>
+                  </button>
+                </div>
+                <div class={`pics-grid${pics.length === 1 ? ' single' : ''}`}>
+                  {pics.map(p => (
+                    <figure class="pics-item">
+                      <img src={p.src} alt={p.caption || `${exp.company} photo`} loading="lazy" />
+                      {p.caption && <figcaption>{p.caption}</figcaption>}
+                    </figure>
+                  ))}
+                </div>
+              </dialog>
+            </>
+          );
+        })()}
       </div>
     ))}
   </div>
@@ -621,6 +650,19 @@ const friends: { name: string; url: string; note?: string }[] = [
     modal.addEventListener('click', e => { if (e.target === modal) modal.close(); });
     modal.addEventListener('close', () => { document.documentElement.style.overflow = ''; });
   }
+
+  // Work pictures popups: each experience with photos has its own <dialog>.
+  document.querySelectorAll<HTMLButtonElement>('[data-pics-open]').forEach(btn => {
+    const dlg = document.getElementById(btn.dataset.picsOpen!) as HTMLDialogElement | null;
+    if (!dlg || typeof dlg.showModal !== 'function') return;
+    btn.addEventListener('click', () => {
+      dlg.showModal();
+      document.documentElement.style.overflow = 'hidden';
+    });
+    dlg.querySelector('[data-pics-close]')?.addEventListener('click', () => dlg.close());
+    dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); }); // backdrop click
+    dlg.addEventListener('close', () => { document.documentElement.style.overflow = ''; });
+  });
 </script>
 
 <style>
@@ -753,12 +795,29 @@ const friends: { name: string; url: string; note?: string }[] = [
   .achievements li::before { content: "▪"; position: absolute; left: 0; top: 0; color: var(--text); }
 
   .exp-pics { margin-top: 16px; border-top: 1px solid var(--line); padding-top: 14px; }
-  .exp-pics summary { font-family: var(--font-mono); font-size: 0.8rem; color: var(--muted); cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 7px; }
-  .exp-pics summary::-webkit-details-marker { display: none; }
-  .exp-pics summary:hover { color: var(--text); }
-  .exp-pics[open] summary { margin-bottom: 12px; color: var(--text); }
-  .exp-pics-row { display: flex; gap: 12px; flex-wrap: wrap; }
-  .exp-pics-row img { height: 130px; width: auto; border: 1px solid var(--line); box-shadow: 3px 3px 0 0 var(--shadow); object-fit: cover; }
+  .exp-pics-btn { font-family: var(--font-mono); font-size: 0.8rem; color: var(--muted); background: none; border: 0; padding: 0; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; }
+  .exp-pics-btn:hover { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+
+  /* ---------- Work pictures popup ---------- */
+  .pics-modal {
+    width: min(880px, 94vw); max-width: none; max-height: 90vh;
+    margin: auto; padding: 0; display: none; flex-direction: column;
+    background: var(--panel); color: var(--text);
+    border: 1px solid var(--line); box-shadow: 8px 8px 0 0 var(--shadow);
+  }
+  .pics-modal[open] { display: flex; }
+  .pics-modal::backdrop { background: rgba(10, 9, 6, 0.6); backdrop-filter: blur(4px); }
+  .pics-modal-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 18px; border-bottom: 1px solid var(--line); flex-shrink: 0; }
+  .pics-modal-title { font-family: var(--font-mono); font-weight: 700; font-size: 0.95rem; }
+  .pics-modal-sub { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
+  .pics-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; padding: 16px 18px; overflow-y: auto; align-items: start; }
+  .pics-grid.single { grid-template-columns: auto; justify-content: center; }
+  .pics-grid.single .pics-item img { width: auto; max-width: 100%; }
+  .pics-item { margin: 0; padding: 8px; border: 1px solid var(--line); background: var(--panel); }
+  .pics-item img { display: block; width: 100%; height: auto; max-height: 68vh; object-fit: contain; }
+  .pics-grid:not(.single) .pics-item img { aspect-ratio: 16 / 10; height: auto; max-height: none; object-fit: cover; }
+  .pics-item figcaption { font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted); margin-top: 8px; }
+  @media (max-width: 600px) { .pics-grid { grid-template-columns: 1fr; } }
 
   .dual-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 32px; align-items: start; }
   .interactive-edu-card { padding: 20px; margin-bottom: 16px; }
