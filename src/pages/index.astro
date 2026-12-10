@@ -110,7 +110,7 @@ const education = [
     degree: 'MS Computer Science',
     period: 'Aug 2026 - Present',
     gpa: 'n/a',
-    coursework: ['Graduate Algorithms', 'Machine Learning', 'Software Architecture', 'Info Security']
+    coursework: ['Machine Learning for Trading', 'Machine Learning']
   },
   {
     school: 'Louisiana State University',
@@ -123,7 +123,7 @@ const education = [
 ];
 
 const certificates = [
-  { name: 'AWS Cloud Practitioner', issuer: 'Amazon', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/amazonwebservices/amazonwebservices-original-wordmark.svg' },
+  { name: 'AWS Cloud Practitioner', issuer: 'Amazon', logo: '/logos/aws.svg' },
   { name: 'Azure Fundamentals', issuer: 'Microsoft', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/azure/azure-original.svg' },
   { name: 'CompTIA Security+ (ce)', issuer: 'CompTIA', logo: '/logos/comptia-secplus.png' },
   { name: 'Security Clearance: Top Secret', issuer: 'US Navy', icon: 'fas fa-shield-alt' },
@@ -700,6 +700,8 @@ const friends: { name: string; url: string; note?: string }[] = [
   .cert-icon-box { width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
   .cert-icon-box i { font-size: 1.2rem; color: var(--text); }
   .cert-img { width: 100%; height: 100%; object-fit: contain; }
+  /* brand logos with dark ink (e.g. AWS) vanish on the dark ground — give them a cream tile */
+  :global(:root[data-theme="dark"]) .cert-img { background: #F4EEE1; padding: 2px; }
   .cert-text h4 { font-size: 0.95rem; font-weight: 600; margin: 0; }
   .cert-text p { font-family: var(--font-mono); font-size: 0.78rem; color: var(--muted); margin: 2px 0 0; }
 
